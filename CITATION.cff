@@ -3,8 +3,8 @@ message: "If you use this software or build on these experiments, please cite it
 type: software
 title: "ITASORL: Incidental Detection of Surrogate Worlds by a From-Scratch Digital Organism"
 authors:
-  - family-names: "Tate"
-    given-names: "Levy"
+  - family-names: "Kennedy"
+    given-names: "Ben"
     orcid: "https://orcid.org/0009-0009-1337-0709"
 repository-code: "https://github.com/iLevyTate/ItaSoRL"
 license: MIT
