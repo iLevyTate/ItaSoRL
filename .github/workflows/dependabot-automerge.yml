@@ -32,7 +32,7 @@ jobs:
           PR_NUMBER: ${{ github.event.pull_request.number }}
           EXPECTED_HEAD: ${{ github.event.pull_request.head.sha }}
           BASE_BRANCH: ${{ github.event.pull_request.base.ref }}
-          REQUIRED_JOBS: '["Stats recheck (published numbers vs committed artifacts)","Lint & test (Python 3.11)","Lint & test (Python 3.13)","Lint & test (Python 3.12)","Lint & test (Python 3.10)"]'
+          REQUIRED_JOBS: '["Stats recheck (published numbers vs committed artifacts)","Lint & test (Python 3.11)","Lint & test (Python 3.12)","Lint & test (Python 3.13)","Lint & test (Python 3.14)","Lint & test (Python 3.15)"]'
         run: |
           set -euo pipefail
           if [[ "$(gh api "repos/$GITHUB_REPOSITORY" --jq '.allow_auto_merge')" != true ]]; then

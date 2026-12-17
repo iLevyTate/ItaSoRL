@@ -175,14 +175,18 @@ def sparse_path(X: np.ndarray, y: np.ndarray, groups: np.ndarray, penalties=None
     from sklearn.preprocessing import StandardScaler
 
     from itasorl import folds
+    # scikit-learn 1.10 removed penalty. Its equivalent pure L1 fit uses
+    # l1_ratio=1 and alpha=1/C. Keep reporting the original C grid.
+    has_alpha = "alpha" in LogisticRegression().get_params()
     rows = []
     for C in (PENALTIES if penalties is None else penalties):
+        reg = {"l1_ratio": 1.0, "alpha": 1.0 / C} if has_alpha else {"penalty": "l1", "C": C}
         aucs, supp, n_warn, converged = [], [], 0, True
         for tr, te in folds.split(groups, 5):
             if len(np.unique(y[te])) < 2:
                 continue
             clf = make_pipeline(StandardScaler(), LogisticRegression(
-                penalty="l1", solver="saga", C=C, max_iter=5000, random_state=0))
+                solver="saga", max_iter=5000, random_state=0, **reg))
             with warnings.catch_warnings(record=True) as caught:
                 warnings.simplefilter("always", ConvergenceWarning)
                 clf.fit(X[tr], y[tr])

@@ -2,11 +2,11 @@
 CITATION's date-released is a real date, and requirements.txt lists the same runtime
 dependencies as pyproject.toml. Git-free, so it also runs inside the extracted supplement.
 
-Plain text parsing on purpose: tomllib is 3.11+ and CI still runs Python 3.10, and PyYAML is
-not a dependency."""
+Read TOML with the standard library and check the citation fields without PyYAML."""
 import datetime
 import os
 import re
+import tomllib
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 
@@ -17,9 +17,7 @@ def _read(name: str) -> str:
 
 
 def _pyproject_version() -> str:
-    m = re.search(r'^version\s*=\s*"([^"]+)"', _read("pyproject.toml"), re.M)
-    assert m, "pyproject.toml has no version line"
-    return m.group(1)
+    return tomllib.loads(_read("pyproject.toml"))["project"]["version"]
 
 
 def _cff_field(field: str) -> str:
@@ -28,20 +26,13 @@ def _cff_field(field: str) -> str:
     return m.group(1)
 
 
-def _name(spec: str) -> str:
-    """The distribution name of a requirement, lower case, without version or extras."""
-    return re.split(r"[<>=!~\[;\s]", spec.strip(), maxsplit=1)[0].lower().replace("_", "-")
-
-
 def _pyproject_dependencies() -> set[str]:
-    block = re.search(r"^dependencies\s*=\s*\[(.*?)^\]", _read("pyproject.toml"), re.M | re.S)
-    assert block, "pyproject.toml has no dependencies list"
-    return {_name(s) for s in re.findall(r'"([^"]+)"', block.group(1))}
+    return set(tomllib.loads(_read("pyproject.toml"))["project"]["dependencies"])
 
 
 def _requirements() -> set[str]:
     lines = (ln.split("#", 1)[0].strip() for ln in _read("requirements.txt").splitlines())
-    return {_name(ln) for ln in lines if ln and not ln.startswith("-")}
+    return {ln for ln in lines if ln and not ln.startswith("-")}
 
 
 def test_citation_version_equals_pyproject():
@@ -54,4 +45,11 @@ def test_citation_date_released_is_a_date():
 
 def test_requirements_and_pyproject_list_the_same_dependencies():
     assert _requirements() == _pyproject_dependencies()
-    assert "threadpoolctl" in _pyproject_dependencies()
+    assert any(dep.startswith("threadpoolctl>=") for dep in _pyproject_dependencies())
+
+
+def test_supported_install_has_security_floors():
+    manifest = tomllib.loads(_read("pyproject.toml"))
+    assert manifest["project"]["requires-python"] == ">=3.11"
+    assert {"filelock>=4.3.0", "Pillow>=13.0.0", "setuptools>=84.1.0"} <= _pyproject_dependencies()
+    assert "setuptools>=84.1.0" in manifest["build-system"]["requires"]
