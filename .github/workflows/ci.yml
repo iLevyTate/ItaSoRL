@@ -53,6 +53,7 @@ jobs:
           pip install -r requirements-dev.txt
           # A broken editable install must fail CI: it is the path pyproject promises.
           pip install -e .
+          python -m pip check
 
       - name: Lint (ruff)
         run: |
