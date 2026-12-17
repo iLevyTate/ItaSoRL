@@ -19,6 +19,7 @@ classifiers = [
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Intended Audience :: Science/Research",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
@@ -41,7 +42,7 @@ dependencies = [
 [project.optional-dependencies]
 # Mirrors requirements-dev.txt. Ruff's rule selection is in ruff.toml.
 # pyarrow backs tests/test_logschema.py.
-dev = ["pytest>=7.0", "ruff==0.17.6", "pyarrow>=14"]
+dev = ["pytest>=7.0", "ruff==0.17.7", "pyarrow>=14"]
 
 [project.urls]
 Repository = "https://github.com/iLevyTate/ItaSoRL"
