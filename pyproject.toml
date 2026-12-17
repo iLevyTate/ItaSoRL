@@ -10,12 +10,11 @@ description = "Incidental detection of surrogate worlds by a from-scratch digita
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 authors = [{ name = "Ben Kennedy" }]
 keywords = ["artificial-life", "reinforcement-learning", "world-models", "self-supervised-learning"]
 classifiers = [
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -40,8 +39,8 @@ dependencies = [
     "torch>=2.0",
     # Security floors for Torch and Matplotlib dependencies.
     "setuptools>=84.1.0",
-    "filelock>=4.3.0; python_version >= '3.11'",
-    "Pillow>=13.0.0; python_version >= '3.11'",
+    "filelock>=4.3.0",
+    "Pillow>=13.0.0",
 ]
 
 [project.optional-dependencies]

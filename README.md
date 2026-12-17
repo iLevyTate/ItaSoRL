@@ -561,7 +561,7 @@ branch, since the run branches carry saved agents. Checking the commit hashes re
 [`docs/RESULTS_MANIFEST.md`](docs/RESULTS_MANIFEST.md) needs that history: clone
 without `--depth`, or run `git fetch --unshallow` inside the shallow clone.
 
-Use Python 3.11 or later for the patched Pillow and filelock releases. Python 3.10 can only install older versions with known advisories.
+Python 3.11 or later is required for the patched Pillow and filelock dependencies. If your current environment uses Python 3.10, create a new virtual environment with Python 3.11 or later before installing.
 
 ```bash
 pip install torch --index-url https://download.pytorch.org/whl/cpu   # optional, first: CPU-only torch (Linux, Windows)

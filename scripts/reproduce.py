@@ -1189,7 +1189,7 @@ def _readme(status, anon_name: str | None, *, dropped=(), films: int = 0,
          "differently.",
          "",
          "## Install and run", "",
-         "- Python 3.10 to 3.13. Create a virtual environment first (`python3 -m venv .venv && "
+         "- Python 3.11 to 3.15. Create a virtual environment first (`python3 -m venv .venv && "
          ". .venv/bin/activate`; on Windows `py -m venv .venv`, then `.venv\\Scripts\\activate`), "
          "since a current Debian or Ubuntu system Python refuses a bare `pip install`, then "
          "install the dependencies with `pip install -r requirements-dev.txt`. Every `python` "
