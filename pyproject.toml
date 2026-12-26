@@ -46,7 +46,7 @@ dependencies = [
 [project.optional-dependencies]
 # Mirrors requirements-dev.txt. Ruff's rule selection is in ruff.toml.
 # pyarrow backs tests/test_logschema.py.
-dev = ["pytest>=7.0", "ruff==0.17.7", "pyarrow>=14"]
+dev = ["pytest>=7.0", "ruff==0.17.8", "pyarrow>=14"]
 
 [project.urls]
 Repository = "https://github.com/iLevyTate/ItaSoRL"
